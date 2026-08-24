@@ -1,38 +1,20 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Card from "./components/Card";
 import Container from "./components/Container";
 import Footer from "./components/Footer";
 import SearchBar from "./components/SearchBar";
-
-const items = [
-  {
-    id: 1,
-    name: "Wireless Headphones",
-    image: "https://placehold.co/200x150",
-    description: "Noise-cancelling over-ear headphones with 30h battery life",
-    price: 79.99,
-  },
-  {
-    id: 2,
-    name: "Mechanical Keyboard",
-    image: "https://placehold.co/200x150",
-    description: "RGB backlit keyboard with hot-swappable switches",
-    price: 129.99,
-  },
-  {
-    id: 3,
-    name: "Portable Speaker",
-    image: "https://placehold.co/200x150",
-    description: "Waterproof Bluetooth speaker with 12h playtime",
-    price: 49.99,
-  },
-];
+import { fetchPhotos, type Photo } from "./api";
 
 function App() {
+  const [photos, setPhotos] = useState<Photo[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
 
-  const filteredItems = items.filter((item) =>
-    item.name.toLowerCase().includes(searchTerm.toLowerCase())
+  useEffect(() => {
+    fetchPhotos().then((data) => setPhotos(data));
+  }, []);
+
+  const filteredPhotos = photos.filter((photo) =>
+    photo.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   return (
@@ -44,8 +26,17 @@ function App() {
       <SearchBar onSearch={setSearchTerm} />
 
       <Container>
-        {filteredItems.map((item) => (
-          <Card key={item.id} item={item} />
+        {filteredPhotos.map((photo) => (
+          <Card
+            key={photo.id}
+            item={{
+              id: photo.id,
+              name: photo.title,
+              description: "A beautiful photo",
+              image: photo.url,
+              price: 0,
+            }}
+          />
         ))}
       </Container>
 
