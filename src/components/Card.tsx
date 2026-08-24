@@ -1,10 +1,22 @@
-function Card() {
+type Item = {
+  id: number;
+  name: string;
+  image: string;
+  description: string;
+  price: number;
+};
+
+type CardProps = {
+  item: Item;
+};
+
+function Card({ item }: CardProps) {
   return (
     <div className="card">
-      <img src="https://placehold.co/200x150" alt="item" />
-      <h2>Sample Item</h2>
-      <p>This is a sample description.</p>
-      <span>$19.99</span>
+      <img src={item.image} alt={item.name} />
+      <h2>{item.name}</h2>
+      <p>{item.description}</p>
+      <span>${item.price.toFixed(2)}</span>
     </div>
   );
 }
